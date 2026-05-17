@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdn.boxicons.com/3.0.7/fonts/basic/boxicons.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>MAXOKADO.COM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-row">
+                    <img src="logo.jpg" alt="Max Okado Logo" class="logo-img">
+                    <h1>MAX OKADO</h1>
+                </div>
+            </div>
+            <nav class="menu auth-menu">
+                <button type="button" class="tab-button active" data-target="login">Login</button>
+                <button type="button" class="tab-button" data-target="register">Register</button>
+            </nav>
+            <nav class="menu admin-menu hidden">
+                <button type="button" class="tab-button" data-target="admin-dashboard">Dashboard</button>
+                <button type="button" class="tab-button" data-target="admin-pictures">User Pictures</button>
+                <button type="button" class="tab-button" data-target="admin-invites">Invited People</button>
+            </nav>
+        </aside>
+
+        <main class="main-panel">
+            <div class="auth-switcher mobile-auth-switcher">
+                <button type="button" class="tab-button active" data-target="login">Login</button>
+                <button type="button" class="tab-button" data-target="register">Register</button>
+            </div>
+            <section id="login" class="panel active">
+                <h2>Login</h2>
+                <form id="login-form" class="form-card">
+                    <label for="login-email">Email</label>
+                    <input id="login-email" type="email" placeholder="you@example.com" required>
+
+                    <label for="login-password">Password</label>
+                    <input id="login-password" type="password" placeholder="Password" required>
+
+                    <button type="submit" class="button primary">Sign In</button>
+                    <p id="login-error" class="alert hidden"></p>
+                    <p class="hint">New to the platform? <button type="button" class="tab-button link-button" data-target="register">Register</button></p>
+                </form>
+            </section>
+
+            <section id="register" class="panel">
+                <h2>Register</h2>
+                <form id="register-form" class="form-card">
+                    <label for="register-name">Full name</label>
+                    <input id="register-name" type="text" placeholder="John Doe" required>
+
+                    <label for="register-email">Email</label>
+                    <input id="register-email" type="email" placeholder="you@example.com" required>
+
+                    <label for="register-password">Password</label>
+                    <input id="register-password" type="password" placeholder="Create a password" required>
+
+                    <label for="register-confirm">Confirm password</label>
+                    <input id="register-confirm" type="password" placeholder="Confirm password" required>
+
+                    <label for="register-referral">Referral Code (optional)</label>
+                    <input id="register-referral" type="text" placeholder="Enter referral code if you have one">
+
+                    <button type="submit" class="button primary">Create Account</button>
+                    <p id="register-message" class="alert hidden"></p>
+                    <p class="hint">Already registered? <button type="button" class="tab-button link-button" data-target="login">Login</button></p>
+                </form>
+            </section>
+
+            <section id="home" class="panel">
+                <div class="welcome-box">
+                    <div class="home-header">
+                        <div class="welcome-icon">
+                            <i class='bx bxs-rocket'></i>
+                        </div>
+                        <div class="welcome-copy">
+                            <h2 id="welcome-user">Welcome back</h2>
+                            <p>Enjoy your investment journey!!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner Image -->
+                <div class="dashboard-banner">
+                    <img src="bg-about.png.jpeg" alt="Max Okado Team" class="banner-image">
+                </div>
+
+                <!-- Recharge and Withdraw Action Buttons -->
+                <div class="action-buttons-container">
+                    <button type="button" class="action-button" id="recharge-button">
+                        <div class="action-icon">
+                            <i class='bx bxs-wallet'></i>
+                        </div>
+                        <p>Recharge</p>
+                    </button>
+                    <button type="button" class="action-button" id="withdraw-button">
+                        <div class="action-icon">
+                            <i class='bx bxs-coin'></i>
+                        </div>
+                        <p>Withdraw</p>
+                    </button>
+                </div>
+
+                <!-- Deposit Modal -->
+                <div id="deposit-modal" class="modal hidden">
+                    <div class="modal-overlay"></div>
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3><i class='bx bxs-wallet'></i> Recharge Funds</h3>
+                            <button type="button" class="modal-close" data-close="deposit-modal">&times;</button>
+                        </div>
+
+                        <div class="form-card">
+                            <h3>Bank Account Details</h3>
+                            <p style="margin-bottom: 12px; font-size: 0.9rem; color: #2174;">Copy the bank details and send money to deposit funds:</p>
+                            <div id="bank-details-container" style="background: rgba(91, 126, 255, 0.1); padding: 16px; border-radius: 12px; margin-bottom: 16px;">
+                                <div style="margin-bottom: 12px;">
+                                    <p style="margin: 0 0 6px 0; font-size: 0.85rem; color: #b8c1ff;"><strong>MTN ZAMBIA</strong> - Name: ZEDRINE MTONDA</p>
+                                    <div style="display: flex; gap: 8px; align-items: center;">
+                                        <input type="text" value="0762537533" readonly style="flex: 1; padding: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff;">
+                                        <button type="button" class="button secondary small copy-bank" data-bank="0762537533">Copy</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p style="margin: 0 0 6px 0; font-size: 0.85rem; color: #b8c1ff;"><strong>AIRTEL ZAMBIA</strong> - Name: ZEDRINE MTONDA</p>
+                                    <div style="display: flex; gap: 8px; align-items: center;">
+                                        <input type="text" value="0570389827" readonly style="flex: 1; padding: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff;">
+                                        <button type="button" class="button secondary small copy-bank" data-bank="0570389827">Copy</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-body">
+                            <form id="deposit-form" class="form-card">
+                                <label for="deposit-bank">Select Bank</label>
+                                <select id="deposit-bank" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(111, 150, 5, 0.438); background: rgba(255,255,255,0.05); color: #fff; margin-bottom: 12px;">
+                                    <option value="">Choose bank...</option>
+                                    <option value="MTN">MTN</option>
+                                    <option value="AIRTEL">AIRTEL</option>
+                                </select>
+
+                                <label for="deposit-name">Registered Bank Name</label>
+                                <input id="deposit-name" type="text" placeholder="Your registered name" required>
+
+                                <label for="deposit-number">Deposit Number</label>
+                                <input id="deposit-number" type="text" placeholder="Deposit number" required>
+
+                                <label for="deposit-amount">Deposit Amount</label>
+                                <input id="deposit-amount" type="number" placeholder="Amount" min="1" required>
+
+                                <label for="deposit-photo">Proof of Deposit (Photo)</label>
+                                <input id="deposit-photo" type="file" accept="image/*">
+
+                                <button type="submit" class="button primary" style="width: 100%; margin-top: 12px;">Submit Deposit</button>
+                                <p id="deposit-message" class="alert hidden"></p>
+                                <p class="hint">Available 24/7 - Deposit anytime</p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Withdraw Modal -->
+                <div id="withdraw-modal" class="modal hidden">
+                    <div class="modal-overlay"></div>
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3><i class='bx bxs-coin'></i> Withdraw Funds</h3>
+                            <button type="button" class="modal-close" data-close="withdraw-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="withdraw-form" class="form-card">
+                                <label for="withdraw-bank">Select Bank</label>
+                                <select id="withdraw-bank" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(121, 160, 13, 0.466); background: rgba(255,255,255,0.05); color: #ffffff; margin-bottom: 12px;">
+                                    <option value="">Choose bank...</option>
+                                    <option value="MTN">MTN</option>
+                                    <option value="AIRTEL">AIRTEL</option>
+                                </select>
+
+                                <label for="withdraw-name">Registered Bank Name</label>
+                                <input id="withdraw-name" type="text" placeholder="Your registered name" required>
+
+                                <label for="withdraw-amount">Withdraw Amount (Min: $40)</label>
+                                <input id="withdraw-amount" type="number" placeholder="Amount" min="40" required>
+
+                                <label for="withdraw-account">Bank Account Number</label>
+                                <input id="withdraw-account" type="text" placeholder="Your bank account number" required>
+
+                                <div id="withdraw-fee-display" style="background: rgba(91, 126, 255, 0.1); padding: 12px; border-radius: 8px; margin-top: 12px; display: none;">
+                                    <div style="margin-bottom: 8px;">
+                                        <p style="margin: 0 0 6px 0; font-size: 0.85rem; color: #b8c1ff;"><strong>Withdraw Fee: 13%</strong></p>
+                                        <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                            <span>Fee Amount (13%):</span>
+                                            <span id="fee-amount">K0</span>
+                                        </div>
+                                    </div>
+                                    <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px;">
+                                        <div style="display: flex; justify-content: space-between; font-weight: bold; color: #5b7eff;">
+                                            <span>Amount You'll Receive:</span>
+                                            <span id="receive-amount">K0</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="button secondary" style="width: 100%; margin-top: 12px;">Request Withdraw</button>
+                                <p id="withdraw-message" class="alert hidden"></p>
+                                <p class="hint" id="withdraw-time-hint">Available 8:00 AM - 7:00 PM (1 withdrawal per day). Withdraw charge is 13%.</p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-card about-card">
+                    <h3>About Us</h3>
+                    <p>Maxokado was created to empower the nigerian youths! Become a champion today and enjoy amaizing benefits, We offer secured and reliable investments for all your financial needs. Max Okado is more than an app, it is a digital handshake between trust, safety and success. </p>
+                </div>
+
+                <div class="transaction-section">
+                    <div class="transaction-card">
+                        <h3>Pending Deposits</h3>
+                        <div id="pending-deposits-list"></div>
+                    </div>
+                    <div class="transaction-card">
+                        <h3>Pending Withdrawals</h3>
+                        <div id="pending-withdrawals-list"></div>
+                    </div>
+                </div>
+
+                <div class="transaction-card history-card">
+                    <h3>Transaction History</h3>
+                    <div id="transaction-history-list"></div>
+                </div>
+
+                <div class="form-card" style="margin-top: 20px;">
+                    <h3>Upload Pictures</h3>
+                    <form id="picture-upload-form" class="form-card">
+                        <label for="picture-file">Select Picture</label>
+                        <input id="picture-file" type="file" accept="image/*" required>
+                        
+                        <label for="picture-title">Picture Title (Optional)</label>
+                        <input id="picture-title" type="text" placeholder="Give your picture a title">
+                        
+                        <button type="submit" class="button primary" style="width: 100%; margin-top: 12px;">Upload Picture</button>
+                        <p id="picture-upload-message" class="alert hidden"></p>
+                    </form>
+                </div>
+
+                <div class="form-card" style="margin-top: 20px;">
+                    <h3>My Uploaded Pictures</h3>
+                    <div id="user-pictures-list" class="pictures-gallery">
+                        <p>No pictures uploaded yet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="products" class="panel">
+                <h2>Products</h2>
+                <div class="form-card package-info-card">
+                    <p>Choose a package of your choice, even more than one, Enjoy!!</p>
+                </div>
+                <div class="form-card product-card">
+                    <img src="2.png" alt="Vip 1">
+                    <div class="product-details">
+                        <h3>Vip 1</h3>
+                        <p>Deposit  K100</p>
+                        <p>Earn K6 daily</p>
+                        <p>Duration 30 days</p>
+                        <p>Total k180</p>
+                        <button class="button secondary product-select" data-plan="Vip 1" data-amount="100">Purchase product</button>
+                    </div>
+                </div>
+                <div class="form-card product-card">
+                    <img src="2.png" alt="Vip 2">
+                    <div class="product-details">
+                        <h3>Vip 2</h3>
+                        <p>Deposit  K200</p>
+                        <p>Earn K12 daily</p>
+                        <p>Duration 30 days</p>
+                        <p>Total k360</p>
+                        <button class="button secondary product-select" data-plan="Vip 2" data-amount="200">Purchase product</button>
+                    </div>
+                </div>
+                <div class="form-card product-card">
+                    <img src="2.png" alt="Vip 3">
+                    <div class="product-details">
+                        <h3>Vip 3</h3>
+                        <p>Deposit  K500</p>
+                        <p>Earn K30 daily</p>
+                        <p>Duration 30 days</p>
+                        <p>Total k900</p>
+                        <button class="button secondary product-select" data-plan="Vip 3" data-amount="500">Purchase product</button>
+                    </div>
+                </div>
+                <div class="form-card product-card">
+                    <img src="2.png" alt="Vip 4">
+                    <div class="product-details">
+                        <h3>Vip 4</h3>
+                        <p>Deposit k700</p>
+                        <p>Earn K42 daily</p>
+                        <p>Duration 30 days</p>
+                        <p>Total k1260</p>
+                        <button class="button secondary product-select" data-plan="Vip 4" data-amount="700">Purchase product</button>
+                    </div>
+                </div>
+                <div class="form-card product-card">
+                    <img src="2.png" alt="Vip 5">
+                    <div class="product-details">
+                        <h3>Vip 5</h3>
+                        <p>Deposit k1000</p>
+                        <p>Earn K60 daily</p>
+                        <p>Duration 30 days</p>
+                        <p>Total k1800</p>
+                        <button class="button secondary product-select" data-plan="Vip 5" data-amount="1000">Purchase product</button>
+                    </div>
+                </div>
+                <div class="form-card product-card">
+                    <img src="2.png" alt="Vip 6">
+                    <div class="product-details">
+                        <h3>Vip 6</h3>
+                        <p>Deposit k1500</p>
+                        <p>Earn K90 daily</p>
+                        <p>Duration 30 days</p>
+                        <p>Total k2700</p>
+                        <button class="button secondary product-select" data-plan="Vip 6" data-amount="1500">Purchase product</button>
+                    </div>
+                </div>
+                <div class="form-card product-card">
+                    <img src="2.png" alt="Vip 7">
+                    <div class="product-details">
+                        <h3>Vip 7</h3>
+                        <p>Deposit k2000</p>
+                        <p>Earn k120 daily</p>
+                        <p>Duration 30 days</p>
+                        <p>Total k3600</p>
+                        <button class="button secondary product-select" data-plan="Vip 7" data-amount="2000">Purchase product</button>
+                    </div>
+                </div>
+                <div class="form-card product-card">
+                    <img src="2.png" alt="Vip 8">
+                    <div class="product-details">
+                        <h3>Vip 8</h3>
+                        <p>Deposit k3000</p>
+                        <p>Earn k180 daily</p>
+                        <p>Duration 30 days</p>
+                        <p>Total k5400</p>
+                        <button class="button secondary product-select" data-plan="Vip 8" data-amount="3000">Purchase product</button>
+                    </div>
+                </div>
+                <p id="product-message" class="alert hidden"></p>
+            </section>
+
+            <section id="invite" class="panel">
+                <h2>Invite</h2>
+                <div class="form-card invite-card">
+                    <div class="invite-card-header">
+                        <i class='bx bx-group'></i>
+                        <h3>Your Referral Link</h3>
+                    </div>
+                    <p>Share this link with friends to earn rewards when they deposit:</p>
+                    <input id="invite-link-display" type="text" readonly>
+                    <button type="button" id="copy-invite-link-btn" class="button primary" style="margin-top: 12px;">Copy Link</button>
+                    <p id="invite-copy-message" class="alert hidden"></p>
+                </div>
+
+                <div class="form-card" style="margin-top: 20px;">
+                    <h3>How Rewards Work</h3>
+                    <p style="margin-bottom: 16px;"><strong>Earn commissions from your referrals:</strong></p>
+                    <div class="reward-info" style="background: rgba(91, 126, 255, 0.1); padding: 16px; border-radius: 12px; border-left: 4px solid #5b7eff;">
+                        <p style="margin: 0 0 12px 0;"><strong>Level 1 Direct Referrals:</strong> 17% commission on their deposits</p>
+                        <p style="margin: 0 0 12px 0;"><strong>Level 2 Indirect Referrals:</strong> 10% commission on their deposits (referrals of your referrals)</p>
+                        <p style="margin: 0;"><strong>Level 3 Indirect Referrals:</strong> 5% commission on their deposits (3 levels down)</p>
+                    </div>
+                    <p style="margin-top: 16px; font-size: 0.9rem; color: #b8c1ff;">Rewards are automatically credited to your balance when your referrals deposit funds and get approved.</p>
+                </div>
+
+                <div class="team-details-card">
+                    <div class="team-details-header">
+                        <h3>Team details</h3>
+                    </div>
+                    <div class="team-level-card">
+                        <div class="team-level-label">Level 1</div>
+                        <div class="team-level-stats">
+                            <div class="team-level-number">17%</div>
+                        </div>
+                        <div class="team-level-meta-block">
+                            <div class="team-level-small" id="level-1-count">0</div>
+                        </div>
+                        <div class="team-level-meta-block">
+                            <div class="team-level-small" id="level-1-award">0</div>
+                        </div>
+                    </div>
+                    <div class="team-level-card">
+                        <div class="team-level-label">Level 2</div>
+                        <div class="team-level-stats">
+                            <div class="team-level-number">10%</div>
+                        </div>
+                        <div class="team-level-meta-block">
+                            <div class="team-level-small" id="level-2-count">0</div>
+                        </div>
+                        <div class="team-level-meta-block">
+                            <div class="team-level-small" id="level-2-award">0</div>
+                        </div>
+                    </div>
+                    <div class="team-level-card">
+                        <div class="team-level-label">Level 3</div>
+                        <div class="team-level-stats">
+                            <div class="team-level-number">5%</div>
+                        </div>
+                        <div class="team-level-meta-block">
+                            <div class="team-level-small" id="level-3-count">0</div>
+                        </div>
+                        <div class="team-level-meta-block">
+                            <div class="team-level-small" id="level-3-award">0</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="account" class="panel">
+                <h2>My Account</h2>
+                <div class="account-brand-card">
+                    <div class="brand-row">
+                        <img src="logo.jpg" alt="Max Okado Logo" class="logo-img">
+                        <div class="brand-copy">
+                            <h1>MAX OKADO</h1>
+                            <p>MAXOKADO.COM</p>
+                        </div>
+                    </div>
+                    <div class="contact-card account-contact-card">
+                        <a href="https://chat.whatsapp.com/FWAEjK21tT94YdE58lOwPL" target="_blank" rel="noopener noreferrer" class="button secondary contact-button">
+                            <i class='bx bxl-whatsapp'></i>
+                            Join WhatsApp Group
+                        </a>
+                    </div>
+                </div>
+                <div class="account-stats">
+                    <div class="card balance-card balance-card-1">
+                        <div class="card-icon"><i class='bx bx-coin'></i></div>
+                        <h3>Your Balance</h3>
+                        <p id="balance-box">K0</p>
+                    </div>
+                    <div class="card balance-card balance-card-2">
+                        <div class="card-icon"><i class='bx bx-trending-up'></i></div>
+                        <h3>Total Earns</h3>
+                        <p id="total-earns-box">K0</p>
+                    </div>
+                    <div class="card balance-card balance-card-3">
+                        <div class="card-icon">💰</div>
+                        <h3>Total Deposits</h3>
+                        <p id="total-deposits-box">K0</p>
+                    </div>
+                    <div class="card balance-card balance-card-4">
+                        <div class="card-icon">💸</div>
+                        <h3>Total Withdraws</h3>
+                        <p id="total-withdraws-box">K0</p>
+                    </div>
+                </div>
+
+                <div id="plan-summary" class="plan-summary hidden">
+                    <h3>Active Plans</h3>
+                    <p id="active-plan-count">0 active plans</p>
+                    <div id="active-plans-list"></div>
+                </div>
+
+                <div id="plan-empty" class="card">
+                    <h3>No active plans yet</h3>
+                    <p>Purchase a plan from Products section after your deposit is approved.</p>
+                </div>
+
+                <div class="account-details">
+                    <div><strong>Username:</strong> <span id="account-username">demo_user</span></div>
+                    <div><strong>Email:</strong> <span id="account-email">you@example.com</span></div>
+                    <div><strong>Status:</strong> Verified</div>
+                    <div><strong>Balance:</strong> <span id="account-balance">readonly</span></div>
+                </div>
+                <form id="account-form" class="form-card">
+                    <label for="account-password">Change password</label>
+                    <input id="account-password" type="password" placeholder="New password">
+                    <button type="submit" class="button primary">Update Account</button>
+                    <p id="account-message" class="alert hidden"></p>
+                </form>
+                <div class="account-actions">
+                    <button type="button" id="logout-button" class="button secondary">Logout</button>
+                </div>
+            </section>
+
+            <section id="admin-dashboard" class="panel">
+                <h2>Platform Management</h2>
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h3 id="total-users-count">0</h3>
+                        <p>Registered Accounts</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="pending-deposits-count">0</h3>
+                        <p>Pending Deposit Requests</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="pending-withdrawals-count">0</h3>
+                        <p>Pending Withdrawal Requests</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="total-platform-balance">$0</h3>
+                        <p>Total Platform Balance</p>
+                    </div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="admin-tab-button active" data-admin-tab="deposits">Pending Deposits</button>
+                    <button class="admin-tab-button" data-admin-tab="withdrawals">Pending Withdrawals</button>
+                    <button class="admin-tab-button" data-admin-tab="users">Manage Users</button>
+                </div>
+
+                <!-- Deposits Tab -->
+                <div id="admin-deposits-tab" class="admin-tab-content active">
+                    <h3>Pending Deposits</h3>
+                    <div id="admin-deposits-list" class="admin-list">
+                        <p>No pending deposits.</p>
+                    </div>
+                </div>
+
+                <!-- Withdrawals Tab -->
+                <div id="admin-withdrawals-tab" class="admin-tab-content">
+                    <h3>Pending Withdrawals</h3>
+                    <div id="admin-withdrawals-list" class="admin-list">
+                        <p>No pending withdrawals.</p>
+                    </div>
+                </div>
+
+                <!-- Users Management Tab -->
+                <div id="admin-users-tab" class="admin-tab-content">
+                    <h3>User Management</h3>
+                    <div class="search-box" style="margin-bottom: 20px;">
+                        <input id="admin-user-search" type="text" placeholder="Search by email or name...">
+                    </div>
+                    <div class="form-card" style="margin-bottom: 20px;">
+                        <h4>Block User</h4>
+                        <form id="block-user-form" class="form-card">
+                            <label for="block-user-email">User Email</label>
+                            <input id="block-user-email" type="email" placeholder="Enter user email to block" required>
+                            <button type="submit" class="button secondary">Block User</button>
+                            <p id="block-user-message" class="alert hidden"></p>
+                        </form>
+                    </div>
+                    <div class="form-card" style="margin-bottom: 20px;">
+                        <h4>Delete User Account</h4>
+                        <form id="delete-user-form" class="form-card">
+                            <label for="delete-user-email">User Email</label>
+                            <input id="delete-user-email" type="email" placeholder="Enter user email to delete" required>
+                            <button type="submit" class="button secondary" style="background: rgba(255,96,96,0.15); color: #ffccd5;">Delete User</button>
+                            <p id="delete-user-message" class="alert hidden"></p>
+                        </form>
+                    </div>
+                    <div id="admin-users-list" class="admin-list">
+                        <p>No users found.</p>
+                    </div>
+                </div>
+
+                <button type="button" id="admin-logout-button" class="button secondary" style="margin-top: 24px;">Logout</button>
+            </section>
+
+            <section id="admin-pictures" class="panel">
+                <h2>User Pictures Gallery</h2>
+                <div class="search-box" style="margin-bottom: 20px;">
+                    <input id="admin-pictures-search" type="text" placeholder="Search by user name or email...">
+                </div>
+                <div id="admin-pictures-list" class="admin-pictures-container">
+                    <p>No pictures uploaded yet.</p>
+                </div>
+            </section>
+
+            <section id="admin-invites" class="panel">
+                <h2>User Invitations & Referrals</h2>
+                <div class="search-box" style="margin-bottom: 20px;">
+                    <input id="admin-invites-search" type="text" placeholder="Search by user name or email...">
+                </div>
+                <div id="admin-invites-list" class="admin-invites-container">
+                    <p>No users found.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <nav class="menu main-menu hidden bottom-nav">
+        <button type="button" class="tab-button" data-target="home"><i class='bx bx-home-alt'></i><span>Home</span></button>
+        <button type="button" class="tab-button" data-target="products"><i class='bx bx-box'></i><span>Products</span></button>
+        <button type="button" class="tab-button" data-target="invite"><i class='bx bx-group'></i><span>Invite</span></button>
+        <button type="button" class="tab-button" data-target="account"><i class='bx bx-user'></i><span>My Account</span></button>
+    </nav>
+
+    <a href="https://wa.me/2349137777124?text=Hello%20Max%20Okado" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" fill="#fff"/>
+        </svg>
+    </a>
+
+    <script>
+        const authMenu = document.querySelector('.auth-menu');
+        const mainMenu = document.querySelector('.main-menu');
+        const adminMenu = document.querySelector('.admin-menu');
+        const buttons = document.querySelectorAll('.tab-button');
+        const panels = document.querySelectorAll('.panel');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const logoutButton = document.getElementById('logout-button');
+        const adminLogoutButton = document.getElementById('admin-logout-button');
+        const loginError = document.getElementById('login-error');
+        const registerMessage = document.getElementById('register-message');
+        const accountMessage = document.getElementById('account-message');
+        const depositForm = document.getElementById('deposit-form');
+        const withdrawForm = document.getElementById('withdraw-form');
+        const depositMessage = document.getElementById('deposit-message');
+        const withdrawMessage = document.getElementById('withdraw-message');
+        const planSummary = document.getElementById('plan-summary');
+        const planEmpty = document.getElementById('plan-empty');
+        const activePlanCount = document.getElementById('active-plan-count');
+        const activePlansList = document.getElementById('active-plans-list');
+        const accountUsername = document.getElementById('account-username');
+        const accountEmail = document.getElementById('account-email');
+        const accountBalance = document.getElementById('account-balance');
+        const accountForm = document.getElementById('account-form');
+        const pendingDepositsList = document.getElementById('pending-deposits-list');
+        const pendingWithdrawalsList = document.getElementById('pending-withdrawals-list');
+        const transactionHistoryList = document.getElementById('transaction-history-list');
+        const productButtons = document.querySelectorAll('.product-select');
+        const productMessage = document.getElementById('product-message');
+        const welcomeUser = document.getElementById('welcome-user');
+        const balanceBox = document.getElementById('balance-box');
+        const depositPhotoInput = document.getElementById('deposit-photo');
+        const blockUserForm = document.getElementById('block-user-form');
+        const blockUserMessage = document.getElementById('block-user-message');
+        const currentUserStorageKey = 'ponziCurrentUserEmail';
+        const ADMIN_EMAIL = 'bandajerad515@gmail.com';
+        const ADMIN_PASSWORD = '@Jerad077';
+
+        let users = [];
+        let currentUser = null;
+        let currentAdmin = null;
+
+        function loadUsers() {
+            const stored = localStorage.getItem('ponziUsers');
+            if (!stored) return [];
+            try {
+                return JSON.parse(stored);
+            } catch {
+                return [];
+            }
+        }
+
+        function saveUsers() {
+            localStorage.setItem('ponziUsers', JSON.stringify(users));
+            if (currentAdmin) {
+                updateAdminDashboard();
+            }
+        }
+
+        function normalizeUser(user) {
+            return {
+                name: user.name || 'demo_user',
+                email: user.email || 'demo@example.com',
+                password: user.password || 'demo123',
+                balance: user.balance !== undefined ? Number(user.balance) : 0,
+                plans: user.plans || [],
+                pendingDeposits: user.pendingDeposits || [],
+                pendingWithdrawals: user.pendingWithdrawals || [],
+                history: user.history || [],
+                referredBy: user.referredBy || null,
+                referrals: user.referrals || [],
+                referralEarnings: Number(user.referralEarnings) || 0,
+                referralCode: user.referralCode || null,
+                invitedCount: Number(user.invitedCount) || (Array.isArray(user.referrals) ? user.referrals.filter(r => r.level === 1).length : 0),
+                registeredAt: user.registeredAt || new Date().toLocaleString(),
+                depositBudget: Number(user.depositBudget) || 0,
+                lastWithdrawDate: user.lastWithdrawDate || null,
+                withdrawCount: Number(user.withdrawCount) || 0
+            };
+        }
+
+        function findUser(email) {
+            return users.find(user => user.email.toLowerCase() === email.toLowerCase());
+        }
+
+        function setCurrentUser(user) {
+            currentUser = normalizeUser(user);
+            const existingIndex = users.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+            if (existingIndex >= 0) {
+                users[existingIndex] = currentUser;
+            } else {
+                users.push(currentUser);
+            }
+            saveUsers();
+            localStorage.setItem(currentUserStorageKey, currentUser.email);
+            applyDuePlanEarnings();
+            updateAccountCard();
+            updatePlanDisplay();
+            renderPendingTransactions();
+            renderHistory();
+            updateReferralDisplay();
+        }
+
+        function applyDuePlanEarnings() {
+            if (!currentUser || !Array.isArray(currentUser.plans)) return;
+            const today = new Date();
+            const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            let totalPaid = 0;
+
+            currentUser.plans = currentUser.plans.map(plan => {
+                if (!plan || plan.status !== 'Active') return plan;
+                const lastPayoutDate = plan.lastPayoutDate ? new Date(plan.lastPayoutDate) : new Date(plan.date || plan.createdAt || Date.now());
+                const lastPayoutMidnight = new Date(lastPayoutDate.getFullYear(), lastPayoutDate.getMonth(), lastPayoutDate.getDate());
+                const daysPassed = Math.floor((todayMidnight - lastPayoutMidnight) / 86400000);
+                if (daysPassed <= 0) return plan;
+
+                const currentDaysRemaining = typeof plan.daysRemaining === 'number' ? plan.daysRemaining : 30;
+                const daysToPay = Math.min(daysPassed, currentDaysRemaining);
+                if (daysToPay <= 0) return plan;
+
+                const dailyEarning = typeof plan.dailyEarning === 'number' ? plan.dailyEarning : Math.round((plan.amount || 0) * 0.06);
+                const payoutAmount = dailyEarning * daysToPay;
+                currentUser.balance += payoutAmount;
+                totalPaid += payoutAmount;
+                currentUser.history.unshift({
+                    id: Date.now() + totalPaid,
+                    type: `Daily payout for ${plan.name}`,
+                    amount: payoutAmount,
+                    status: 'Approved',
+                    date: today.toLocaleString()
+                });
+
+                plan.daysRemaining = currentDaysRemaining - daysToPay;
+                plan.lastPayoutDate = new Date(lastPayoutMidnight.getTime() + daysToPay * 86400000).toISOString();
+                if (plan.daysRemaining <= 0) {
+                    plan.status = 'Completed';
+                    plan.completedDate = new Date(plan.lastPayoutDate).toLocaleString();
+                }
+                return plan;
+            });
+
+            if (totalPaid > 0) {
+                saveUsers();
+                setMessage(productMessage, `Automatic daily earnings added: K${totalPaid.toLocaleString()}`, 'success');
+            }
+        }
+
+        function persistUser() {
+            const index = users.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+            if (index >= 0) {
+                users[index] = currentUser;
+            } else {
+                users.push(currentUser);
+            }
+            saveUsers();
+            if (currentUser && currentUser.email) {
+                localStorage.setItem(currentUserStorageKey, currentUser.email);
+            }
+        }
+
+        function showPanel(targetId) {
+            panels.forEach(panel => panel.id === targetId ? panel.classList.add('active') : panel.classList.remove('active'));
+        }
+
+        function clearMessages() {
+            [loginError, registerMessage, depositMessage, withdrawMessage, productMessage, accountMessage].forEach(el => {
+                if (el) {
+                    el.classList.add('hidden');
+                    el.textContent = '';
+                    el.classList.remove('alert-success', 'alert-error');
+                }
+            });
+        }
+
+        function setAuthState(authenticated, isAdmin = false) {
+            if (authenticated && !currentUser && !isAdmin) return;
+            authMenu.classList.toggle('hidden', authenticated);
+            mainMenu.classList.toggle('hidden', !authenticated || isAdmin);
+            adminMenu.classList.toggle('hidden', !isAdmin);
+            buttons.forEach(button => button.classList.remove('active'));
+            // Also remove from menu buttons
+            document.querySelectorAll('.auth-menu .tab-button, .mobile-auth-switcher .tab-button, .main-menu .tab-button, .admin-menu .tab-button').forEach(b => b.classList.remove('active'));
+
+            if (authenticated && !isAdmin) {
+                const homeButton = document.querySelector('.main-menu .tab-button[data-target="home"]');
+                homeButton.classList.add('active');
+                showPanel('home');
+                updateAccountCard();
+                updatePlanDisplay();
+                renderPendingTransactions();
+                renderHistory();
+                updateReferralDisplay();
+                renderUserPictures();
+                clearMessages();
+            } else if (isAdmin && authenticated) {
+                const dashboardButton = document.querySelector('.admin-menu .tab-button[data-target="admin-dashboard"]');
+                dashboardButton.classList.add('active');
+                showPanel('admin-dashboard');
+                updateAdminDashboard();
+                clearMessages();
+            } else {
+                const loginButton = document.querySelector('.auth-menu .tab-button[data-target="login"]');
+                loginButton.classList.add('active');
+                showPanel('login');
+                clearMessages();
+            }
+        }
+
+        function updateAccountCard() {
+            accountUsername.textContent = currentUser.name;
+            accountEmail.textContent = currentUser.email;
+            accountBalance.textContent = `K${currentUser.balance.toLocaleString()}`;
+            balanceBox.textContent = `K${currentUser.balance.toLocaleString()}`;
+            welcomeUser.textContent = `Welcome, ${currentUser.name}`;
+
+            // Calculate totals from history
+            let totalEarned = 0;
+            let totalDeposited = 0;
+            let totalWithdrawn = 0;
+
+            currentUser.history.forEach(tx => {
+                if (tx.status === 'Approved') {
+                    if (tx.type.includes('Daily payout') || tx.type === 'Bonus' || tx.type.includes('Referral Reward')) {
+                        totalEarned += tx.amount;
+                    } else if (tx.type === 'Deposit approved') {
+                        totalDeposited += tx.amount;
+                    } else if (tx.type === 'Withdraw approved') {
+                        totalWithdrawn += tx.amount;
+                    }
+                }
+            });
+
+            document.getElementById('total-earns-box').textContent = `K${totalEarned.toLocaleString()}`;
+            document.getElementById('total-deposits-box').textContent = `K${totalDeposited.toLocaleString()}`;
+            document.getElementById('total-withdraws-box').textContent = `K${totalWithdrawn.toLocaleString()}`;
+        }
+
+        function updatePlanDisplay() {
+            if (!currentUser.plans.length) {
+                planSummary.classList.add('hidden');
+                planEmpty.classList.remove('hidden');
+                const message = currentUser.depositBudget > 0
+                    ? `Purchase a plan up to K${currentUser.depositBudget.toLocaleString()} from your approved deposit.`
+                    : 'Purchase a plan from Products section after your deposit is approved.';
+                const planEmptyParagraph = planEmpty.querySelector('p');
+                if (planEmptyParagraph) {
+                    planEmptyParagraph.textContent = message;
+                }
+            } else {
+                planSummary.classList.remove('hidden');
+                planEmpty.classList.add('hidden');
+                activePlanCount.textContent = `${currentUser.plans.length} active plan${currentUser.plans.length > 1 ? 's' : ''}`;
+                activePlansList.innerHTML = currentUser.plans.map(plan => `
+                    <div class="card">
+                        <h4>${plan.name}</h4>
+                        <p>Amount: K${plan.amount.toLocaleString()}</p>
+                        <p>Wallet: ${plan.wallet}</p>
+                        <p>Status: ${plan.status}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function updateReferralDisplay() {
+            if (!currentUser.referralCode) {
+                currentUser.referralCode = generateReferralCode(currentUser.email);
+                persistUser();
+            }
+            const code = currentUser.referralCode;
+            const siteName = 'MAXOKADO.COM';
+            const basePath = window.location.protocol === 'file:'
+                ? window.location.href.replace(window.location.search, '').replace(window.location.hash, '')
+                : window.location.origin + window.location.pathname;
+            const link = `${basePath}?ref=${code}&site=${encodeURIComponent(siteName)}`;
+            document.getElementById('invite-link-display').value = link;
+            
+            const level1Refs = currentUser.referrals.filter(r => r.level === 1);
+            const level2Refs = currentUser.referrals.filter(r => r.level === 2);
+            const level3Refs = currentUser.referrals.filter(r => r.level === 3);
+            
+            const level1Award = level1Refs.reduce((sum, r) => sum + (r.status === 'Approved' ? r.depositAmount * 0.17 : 0), 0);
+            const level2Award = level2Refs.reduce((sum, r) => sum + (r.status === 'Approved' ? r.depositAmount * 0.10 : 0), 0);
+            const level3Award = level3Refs.reduce((sum, r) => sum + (r.status === 'Approved' ? r.depositAmount * 0.05 : 0), 0);
+            
+            document.getElementById('level-1-count').textContent = level1Refs.length;
+            document.getElementById('level-2-count').textContent = level2Refs.length;
+            document.getElementById('level-3-count').textContent = level3Refs.length;
+            document.getElementById('level-1-award').textContent = `K${level1Award.toLocaleString()}`;
+            document.getElementById('level-2-award').textContent = `K${level2Award.toLocaleString()}`;
+            document.getElementById('level-3-award').textContent = `K${level3Award.toLocaleString()}`;
+            const referralEarningsElem = document.getElementById('referral-earnings');
+            if (referralEarningsElem) {
+                referralEarningsElem.textContent = `K${currentUser.referralEarnings.toLocaleString()}`;
+            }
+        }
+
+        function clearUserPlans(user) {
+            user.plans = [];
+        }
+
+        function updateInviteCount(user) {
+            if (!user || !Array.isArray(user.referrals)) return;
+            user.invitedCount = user.referrals.filter(r => r.level === 1).length;
+        }
+
+        function addOrUpdateReferralRecord(referrer, refereeEmail, level, depositAmount = 0, status = 'Registered') {
+            if (!referrer || !referrer.referrals) return;
+            const existingReferral = referrer.referrals.find(r => r.email.toLowerCase() === refereeEmail.toLowerCase() && r.level === level);
+            if (existingReferral) {
+                existingReferral.depositAmount = depositAmount;
+                existingReferral.status = status;
+            } else {
+                referrer.referrals.push({
+                    email: refereeEmail,
+                    depositAmount,
+                    level,
+                    status,
+                    date: new Date().toLocaleString()
+                });
+            }
+            if (level === 1) {
+                updateInviteCount(referrer);
+            }
+        }
+
+        function generateReferralCode(email = '') {
+            const raw = `${email}:${Date.now()}:${Math.random().toString(36).slice(2,10)}`;
+            return btoa(raw).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function renderPendingTransactions() {
+            pendingDepositsList.innerHTML = currentUser.pendingDeposits.length
+                ? currentUser.pendingDeposits.map(tx => `
+                    <div class="transaction-item" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                        <div style="display: flex; gap: 12px; width: 100%; align-items: center;">
+                            <strong>${tx.bank} - ${tx.name}</strong>
+                            <span>K${tx.amount.toLocaleString()}</span>
+                            <span class="status-tag">${tx.status}</span>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center; width: 100%; font-size: 0.9rem;">
+                            <span style="background: rgba(255,255,255,0.05); padding: 6px 10px; border-radius: 6px;">Ref: ${tx.number}</span>
+                            ${tx.photo ? `<img src="${tx.photo}" alt="Deposit proof" class="transaction-photo">` : ''}
+                        </div>
+                        <div style="font-size: 0.85rem; color: #b8c1ff;">Pending</div>
+                    </div>
+                `).join('')
+                : '<p>No pending deposits.</p>';
+            pendingWithdrawalsList.innerHTML = currentUser.pendingWithdrawals.length
+                ? currentUser.pendingWithdrawals.map(tx => `
+                    <div class="transaction-item" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                        <div style="display: flex; gap: 12px; width: 100%; align-items: center;">
+                            <strong>${tx.bank} - ${tx.name}</strong>
+                            <span>K${tx.amount.toLocaleString()}</span>
+                            <span class="status-tag">${tx.status}</span>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center; width: 100%; font-size: 0.9rem;">
+                            <span style="background: rgba(255,255,255,0.05); padding: 6px 10px; border-radius: 6px;">Account: ${tx.account}</span>
+                        </div>
+                        <div style="font-size: 0.85rem; color: #b8c1ff;">Pending</div>
+                    </div>
+                `).join('')
+                : '<p>No pending withdrawals.</p>';
+        }
+
+        function renderHistory() {
+            transactionHistoryList.innerHTML = currentUser.history.length
+                ? currentUser.history.map(entry => `<div class="transaction-item"><span>${entry.date}</span><strong>${entry.type}</strong><span>K${entry.amount?.toLocaleString() || 0}</span><span class="status-tag">${entry.status}</span></div>`).join('')
+                : '<p>No transactions yet.</p>';
+        }
+
+        // ===== ADMIN FUNCTIONS =====
+        
+        function updateAdminDashboard() {
+            // Update stats
+            const totalUsers = users.length;
+            const allPendingDeposits = users.reduce((sum, u) => sum + u.pendingDeposits.length, 0);
+            const allPendingWithdrawals = users.reduce((sum, u) => sum + u.pendingWithdrawals.length, 0);
+            const totalBalance = users.reduce((sum, u) => sum + u.balance, 0);
+
+            document.getElementById('total-users-count').textContent = totalUsers;
+            document.getElementById('pending-deposits-count').textContent = allPendingDeposits;
+            document.getElementById('pending-withdrawals-count').textContent = allPendingWithdrawals;
+            document.getElementById('total-platform-balance').textContent = `K${totalBalance.toLocaleString()}`;
+
+            renderAdminDeposits();
+            renderAdminWithdrawals();
+            renderAdminUsers();
+        }
+
+        function renderAdminDeposits() {
+            const allDeposits = [];
+            users.forEach(user => {
+                user.pendingDeposits.forEach(tx => {
+                    allDeposits.push({ ...tx, userEmail: user.email, userName: user.name });
+                });
+            });
+
+            const depositsList = document.getElementById('admin-deposits-list');
+            depositsList.innerHTML = allDeposits.length ? allDeposits.map(tx => `
+                <div class="admin-transaction-card">
+                    <div class="transaction-header">
+                        <div>
+                            <strong>${tx.userName}</strong>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem; color: #b8c1ff;">${tx.userEmail}</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <strong>K${tx.amount.toLocaleString()}</strong>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem;">${tx.bank}</p>
+                        </div>
+                    </div>
+                    <div class="transaction-details">
+                        <span><strong>Name:</strong> ${tx.name}</span>
+                        <span><strong>Ref:</strong> ${tx.number}</span>
+                        <span><strong>Date:</strong> ${tx.date}</span>
+                        ${tx.photo ? `<img src="${tx.photo}" alt="Proof" class="admin-proof-image">` : ''}
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 12px;">
+                        <button class="button secondary small" data-admin-action="approve-deposit" data-user-email="${tx.userEmail}" data-tx-id="${tx.id}">Approve</button>
+                        <button class="button secondary small" data-admin-action="reject-deposit" data-user-email="${tx.userEmail}" data-tx-id="${tx.id}">Reject</button>
+                    </div>
+                </div>
+            `).join('') : '<p>No pending deposits.</p>';
+        }
+
+        function renderAdminWithdrawals() {
+            const allWithdrawals = [];
+            users.forEach(user => {
+                user.pendingWithdrawals.forEach(tx => {
+                    allWithdrawals.push({ ...tx, userEmail: user.email, userName: user.name });
+                });
+            });
+
+            const withdrawalsList = document.getElementById('admin-withdrawals-list');
+            withdrawalsList.innerHTML = allWithdrawals.length ? allWithdrawals.map(tx => `
+                <div class="admin-transaction-card">
+                    <div class="transaction-header">
+                        <div>
+                            <strong>${tx.userName}</strong>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem; color: #b8c1ff;">${tx.userEmail}</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <strong>K${tx.amount.toLocaleString()}</strong>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem;">${tx.bank}</p>
+                        </div>
+                    </div>
+                    <div class="transaction-details">
+                        <span><strong>Name:</strong> ${tx.name}</span>
+                        <span><strong>Account:</strong> ${tx.account}</span>
+                        <span><strong>Date:</strong> ${tx.date}</span>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 12px;">
+                        <button class="button secondary small" data-admin-action="approve-withdrawal" data-user-email="${tx.userEmail}" data-tx-id="${tx.id}">Approve</button>
+                        <button class="button secondary small" data-admin-action="reject-withdrawal" data-user-email="${tx.userEmail}" data-tx-id="${tx.id}">Reject</button>
+                    </div>
+                </div>
+            `).join('') : '<p>No pending withdrawals.</p>';
+        }
+
+        function renderAdminUsers() {
+            const usersList = document.getElementById('admin-users-list');
+            usersList.innerHTML = users.length ? users.map(u => `
+                <div class="admin-user-card ${u.blocked ? 'blocked' : ''}">
+                    <div class="user-info-header">
+                        <div>
+                            <strong>${u.name}</strong>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem; color: #b8c1ff;">${u.email}</p>
+                            ${u.blocked ? '<span style="color: #ff6b6b; font-weight: bold;">BLOCKED</span>' : ''}
+                        </div>
+                        <div style="text-align: right;">
+                            <strong>K${u.balance.toLocaleString()}</strong>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem;">Balance</p>
+                        </div>
+                    </div>
+                    <div class="user-details-grid">
+                        <span><strong>Deposits:</strong> ${u.pendingDeposits.length} pending</span>
+                        <span><strong>Withdrawals:</strong> ${u.pendingWithdrawals.length} pending</span>
+                        <span><strong>Plans:</strong> ${u.plans.length} active</span>
+                        <span><strong>Direct Invites:</strong> ${u.invitedCount}</span>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+                        <button class="button secondary small" data-admin-action="view-user" data-user-email="${u.email}">View Details</button>
+                        <button class="button secondary small" data-admin-action="bonus" data-user-email="${u.email}" style="background: rgba(56, 168, 255, 0.15); color: #d6f3ff;">Bonus</button>
+                        <button class="button secondary small" data-admin-action="reset-password" data-user-email="${u.email}" style="background: rgba(0, 116, 150, 0.15); color: #b8f5ff;">Reset Password</button>
+                        <button class="button secondary small" data-admin-action="reset-user" data-user-email="${u.email}" style="background: rgba(255,96,96,0.15); color: #ffccd5;">Reset Account</button>
+                        <button class="button secondary small" data-admin-action="delete-user" data-user-email="${u.email}" style="background: rgba(255,96,96,0.15); color: #ffccd5;">Delete</button>
+                        ${u.blocked ? `<button class="button primary small" data-admin-action="unblock-user" data-user-email="${u.email}">Unblock</button>` : `<button class="button secondary small" data-admin-action="block-user" data-user-email="${u.email}" style="background: rgba(255,96,96,0.15); color: #ffccd5;">Block</button>`}
+                    </div>
+                </div>
+            `).join('') : '<p>No users found.</p>';
+        }
+
+        function renderUserPictures() {
+            if (!currentUser) return;
+            const picturesList = document.getElementById('user-pictures-list');
+            if (currentUser.pictures && currentUser.pictures.length) {
+                let picsHTML = '<div class="pictures-grid">';
+                currentUser.pictures.forEach(pic => {
+                    picsHTML += '<div class="picture-card"><img src="' + pic.data + '" alt="' + (pic.title || 'Picture') + '"><div class="picture-info"><p>' + (pic.title || 'Untitled') + '</p><small>' + pic.uploadDate + '</small><button type="button" class="button secondary small" data-action="delete-picture" data-pic-id="' + pic.id + '" style="margin-top: 8px; width: 100%;">Delete</button></div></div>';
+                });
+                picsHTML += '</div>';
+                picturesList.innerHTML = picsHTML;
+            } else {
+                picturesList.innerHTML = '<p>No pictures uploaded yet.</p>';
+            }
+        }
+
+        function renderAdminPictures() {
+            const picturesList = document.getElementById('admin-pictures-list');
+            const allPictures = [];
+            users.forEach(user => {
+                if (user.pictures && user.pictures.length) {
+                    user.pictures.forEach(pic => {
+                        allPictures.push({ ...pic, userName: user.name, userEmail: user.email });
+                    });
+                }
+            });
+
+            if (allPictures.length) {
+                let picsHTML = '<div class="admin-pictures-grid">';
+                allPictures.forEach(pic => {
+                    picsHTML += '<div class="admin-picture-card"><img src="' + pic.data + '" alt="' + (pic.title || 'Picture') + '"><div class="picture-overlay"><div class="picture-details"><p><strong>' + pic.userName + '</strong></p><p style="font-size: 0.85rem; margin: 4px 0 0;">' + pic.userEmail + '</p><p style="font-size: 0.9rem; margin: 8px 0 0;">' + (pic.title || 'Untitled') + '</p><small>' + pic.uploadDate + '</small></div></div></div>';
+                });
+                picsHTML += '</div>';
+                picturesList.innerHTML = picsHTML;
+            } else {
+                picturesList.innerHTML = '<p>No pictures uploaded yet.</p>';
+            }
+        }
+
+        function renderAdminInvites() {
+            const invitesList = document.getElementById('admin-invites-list');
+            const usersWithInvites = users.filter(u => u.referrals && u.referrals.length > 0);
+
+            if (usersWithInvites.length) {
+                let invitesHTML = '';
+                usersWithInvites.forEach(u => {
+                    let refHTML = '';
+                    u.referrals.forEach(ref => {
+                        refHTML += '<div class="invite-item"><div><p><strong>' + ref.email + '</strong></p><p style="font-size: 0.85rem; color: #b8c1ff; margin: 4px 0 0;">Level ' + ref.level + '</p>';
+                        if (ref.depositAmount) {
+                            refHTML += '<p style="font-size: 0.85rem; margin: 4px 0 0;">Deposit: $' + ref.depositAmount.toLocaleString() + '</p>';
+                        }
+                        refHTML += '<small>' + ref.date + '</small></div></div>';
+                    });
+                    invitesHTML += '<div class="admin-invites-card"><div class="invites-header"><div><h3>' + u.name + '</h3><p style="margin: 4px 0 0; font-size: 0.9rem; color: #b8c1ff;">' + u.email + '</p></div><div style="text-align: right;"><strong style="font-size: 1.2rem;">' + u.referrals.length + '</strong><p style="margin: 4px 0 0; font-size: 0.9rem;">Total Invites</p></div></div><div class="invites-grid">' + refHTML + '</div></div>';
+                });
+                invitesList.innerHTML = invitesHTML;
+            } else {
+                invitesList.innerHTML = '<p>No users with invitations yet.</p>';
+            }
+        }
+
+        function adminApproveDeposit(userEmail, txId) {
+            const user = findUser(userEmail);
+            if (!user) return;
+            const index = user.pendingDeposits.findIndex(tx => tx.id === Number(txId));
+            if (index < 0) return;
+            const tx = user.pendingDeposits[index];
+            tx.status = 'Approved';
+            clearUserPlans(user);
+            user.depositBudget = tx.amount;
+            user.balance += tx.amount;
+            // Update history entry
+            const historyIndex = user.history.findIndex(h => h.id === tx.id);
+            if (historyIndex >= 0) {
+                user.history[historyIndex].status = 'Approved';
+                user.history[historyIndex].type = 'Deposit';
+            } else {
+                user.history.unshift({ id: Date.now(), type: 'Deposit', amount: tx.amount, status: 'Approved', date: new Date().toLocaleString() });
+            }
+            user.pendingDeposits.splice(index, 1);
+            
+            if (user.referredBy) {
+                const referrer = findUser(user.referredBy);
+                if (referrer) {
+                    giveReferralRewards(referrer, tx.amount, user.email);
+                }
+            }
+            
+            const userIndex = users.findIndex(u => u.email.toLowerCase() === user.email.toLowerCase());
+            if (userIndex >= 0) {
+                users[userIndex] = user;
+            }
+            saveUsers();
+            if (currentUser && currentUser.email.toLowerCase() === user.email.toLowerCase()) {
+                currentUser = normalizeUser(user);
+                updateAccountCard();
+                updatePlanDisplay();
+                renderPendingTransactions();
+                renderHistory();
+                updateReferralDisplay();
+            }
+            updateAdminDashboard();
+            alert(`Deposit of $${tx.amount} from ${user.name} approved!`);
+        }
+
+        function adminRejectDeposit(userEmail, txId) {
+            const user = findUser(userEmail);
+            if (!user) return;
+            const index = user.pendingDeposits.findIndex(tx => tx.id === Number(txId));
+            if (index < 0) return;
+            const tx = user.pendingDeposits[index];
+            const amount = tx.amount;
+            tx.status = 'Rejected';
+            // Update history entry
+            const historyIndex = user.history.findIndex(h => h.id === tx.id);
+            if (historyIndex >= 0) {
+                user.history[historyIndex].status = 'Rejected';
+                user.history[historyIndex].type = 'Deposit';
+            } else {
+                user.history.unshift({ id: Date.now(), type: 'Deposit rejected', amount: amount, status: 'Rejected', date: new Date().toLocaleString() });
+            }
+            user.pendingDeposits.splice(index, 1);
+            const userIndex = users.findIndex(u => u.email.toLowerCase() === user.email.toLowerCase());
+            if (userIndex >= 0) {
+                users[userIndex] = user;
+            }
+            saveUsers();
+            updateAdminDashboard();
+            alert(`Deposit of $${amount} from ${user.name} rejected!`);
+        }
+
+        function adminApproveWithdrawal(userEmail, txId) {
+            const user = findUser(userEmail);
+            if (!user) return;
+            const index = user.pendingWithdrawals.findIndex(tx => tx.id === Number(txId));
+            if (index < 0) return;
+            const tx = user.pendingWithdrawals[index];
+            if (tx.amount > user.balance) {
+                alert('Cannot approve: insufficient balance.');
+                return;
+            }
+            tx.status = 'Approved';
+            user.balance -= tx.amount;
+            // Update history entry
+            const historyIndex = user.history.findIndex(h => h.id === tx.id);
+            if (historyIndex >= 0) {
+                user.history[historyIndex].status = 'Approved';
+                user.history[historyIndex].type = 'Withdrawal';
+            } else {
+                user.history.unshift({ id: Date.now(), type: 'Withdraw approved', amount: tx.amount, status: 'Approved', date: new Date().toLocaleString() });
+            }
+            user.pendingWithdrawals.splice(index, 1);
+            const userIndex = users.findIndex(u => u.email.toLowerCase() === user.email.toLowerCase());
+            if (userIndex >= 0) {
+                users[userIndex] = user;
+            }
+            saveUsers();
+            updateAdminDashboard();
+            alert(`Withdrawal of $${tx.amount} for ${user.name} approved!`);
+        }
+
+        function adminRejectWithdrawal(userEmail, txId) {
+            const user = findUser(userEmail);
+            if (!user) return;
+            const index = user.pendingWithdrawals.findIndex(tx => tx.id === Number(txId));
+            if (index < 0) return;
+            const tx = user.pendingWithdrawals[index];
+            const amount = tx.amount;
+            tx.status = 'Rejected';
+            // Update history entry
+            const historyIndex = user.history.findIndex(h => h.id === tx.id);
+            if (historyIndex >= 0) {
+                user.history[historyIndex].status = 'Rejected';
+                user.history[historyIndex].type = 'Withdrawal';
+            } else {
+                user.history.unshift({ id: Date.now(), type: 'Withdrawal rejected', amount: amount, status: 'Rejected', date: new Date().toLocaleString() });
+            }
+            user.pendingWithdrawals.splice(index, 1);
+            const userIndex = users.findIndex(u => u.email.toLowerCase() === user.email.toLowerCase());
+            if (userIndex >= 0) {
+                users[userIndex] = user;
+            }
+            saveUsers();
+            updateAdminDashboard();
+            alert(`Withdrawal of $${amount} for ${user.name} rejected!`);
+        }
+
+        function resetUserAccount(userEmail) {
+            if (!confirm(`Are you sure you want to reset the account for ${userEmail}? This will clear all data.`)) return;
+            const index = users.findIndex(u => u.email.toLowerCase() === userEmail.toLowerCase());
+            if (index < 0) return;
+            const user = users[index];
+            user.balance = 0;
+            user.plans = [];
+            user.depositBudget = 0;
+            user.pendingDeposits = [];
+            user.pendingWithdrawals = [];
+            user.history = [];
+            user.referrals = [];
+            user.referralEarnings = 0;
+            user.referralCode = null;
+            users[index] = user;
+            saveUsers();
+            updateAdminDashboard();
+            alert(`Account for ${user.name} (${userEmail}) has been reset!`);
+        }
+
+        function deleteUserAccount(userEmail) {
+            if (!confirm(`Delete user account for ${userEmail}? This cannot be undone.`)) return;
+            const index = users.findIndex(u => u.email.toLowerCase() === userEmail.toLowerCase());
+            if (index < 0) {
+                alert('User not found.');
+                return;
+            }
+            users.splice(index, 1);
+            saveUsers();
+            updateAdminDashboard();
+            renderAdminUsers();
+            alert(`User account ${userEmail} has been deleted.`);
+        }
+
+        function adminResetPassword(userEmail) {
+            const user = findUser(userEmail);
+            if (!user) return;
+            const newPassword = prompt(`Enter a new password for ${user.name} (${user.email}):`);
+            if (!newPassword) {
+                alert('Password reset canceled.');
+                return;
+            }
+            user.password = newPassword;
+            saveUsers();
+            alert(`Password for ${user.name} has been reset successfully.`);
+        }
+
+        function adminBonus(userEmail) {
+            const user = findUser(userEmail);
+            if (!user) return;
+            const bonusValue = prompt(`Enter bonus amount to apply to ${user.name} (${user.email}):`);
+            const amount = Number(bonusValue);
+            if (!amount || amount <= 0) {
+                alert('Bonus amount must be a positive number.');
+                return;
+            }
+            user.balance += amount;
+            user.history.unshift({ id: Date.now(), type: 'Bonus', amount: amount, status: 'Approved', date: new Date().toLocaleString() });
+            const userIndex = users.findIndex(u => u.email.toLowerCase() === user.email.toLowerCase());
+            if (userIndex >= 0) {
+                users[userIndex] = user;
+            }
+            saveUsers();
+            if (currentUser && currentUser.email.toLowerCase() === user.email.toLowerCase()) {
+                currentUser = normalizeUser(user);
+                updateAccountCard();
+                renderHistory();
+            }
+            updateAdminDashboard();
+            alert(`A bonus of $${amount.toLocaleString()} has been added to ${user.name}'s account.`);
+        }
+
+        function adminViewUserDetails(userEmail) {
+            const user = findUser(userEmail);
+            if (!user) return;
+            const details = [
+                `Name: ${user.name}`,
+                `Email: ${user.email}`,
+                `Registered At: ${user.registeredAt}`,
+                `Referral Code: ${user.referralCode || 'None'}`,
+                `Balance: $${user.balance.toLocaleString()}`,
+                `Pending Deposits: ${user.pendingDeposits.length}`,
+                `Pending Withdrawals: ${user.pendingWithdrawals.length}`,
+                `Active Plans: ${user.plans.length}`,
+                `Direct Invites: ${user.invitedCount}`,
+                `History items: ${user.history.length}`,
+                `Blocked: ${user.blocked ? 'Yes' : 'No'}`
+            ].join('\n');
+            alert(details);
+        }
+
+        function blockUser(userEmail) {
+            const user = findUser(userEmail);
+            if (!user) return;
+            user.blocked = true;
+            saveUsers();
+            renderAdminUsers();
+        }
+
+        function unblockUser(userEmail) {
+            const user = findUser(userEmail);
+            if (!user) return;
+            user.blocked = false;
+            saveUsers();
+            renderAdminUsers();
+        }
+
+        function giveReferralRewards(referrer, depositAmount, refereeEmail) {
+            addOrUpdateReferralRecord(referrer, refereeEmail, 1, depositAmount, 'Approved');
+            const level1Reward = depositAmount * 0.17;
+            referrer.balance += level1Reward;
+            referrer.referralEarnings += level1Reward;
+            referrer.history.unshift({
+                id: Date.now(),
+                type: 'Level 1 Referral Reward',
+                amount: level1Reward,
+                status: 'Approved',
+                date: new Date().toLocaleString()
+            });
+            
+            if (referrer.referredBy) {
+                const level2Referrer = findUser(referrer.referredBy);
+                if (level2Referrer) {
+                    addOrUpdateReferralRecord(level2Referrer, refereeEmail, 2, depositAmount, 'Approved');
+                    const level2Reward = depositAmount * 0.10;
+                    level2Referrer.balance += level2Reward;
+                    level2Referrer.referralEarnings += level2Reward;
+                    level2Referrer.history.unshift({
+                        id: Date.now(),
+                        type: 'Level 2 Referral Reward',
+                        amount: level2Reward,
+                        status: 'Approved',
+                        date: new Date().toLocaleString()
+                    });
+                    const referrerIndex = users.findIndex(u => u.email.toLowerCase() === level2Referrer.email.toLowerCase());
+                    if (referrerIndex >= 0) {
+                        users[referrerIndex] = level2Referrer;
+                    }
+                    
+                    if (level2Referrer.referredBy) {
+                        const level3Referrer = findUser(level2Referrer.referredBy);
+                        if (level3Referrer) {
+                            addOrUpdateReferralRecord(level3Referrer, refereeEmail, 3, depositAmount, 'Approved');
+                            const level3Reward = depositAmount * 0.05;
+                            level3Referrer.balance += level3Reward;
+                            level3Referrer.referralEarnings += level3Reward;
+                            level3Referrer.history.unshift({
+                                id: Date.now(),
+                                type: 'Level 3 Referral Reward',
+                                amount: level3Reward,
+                                status: 'Approved',
+                                date: new Date().toLocaleString()
+                            });
+                            const level3Index = users.findIndex(u => u.email.toLowerCase() === level3Referrer.email.toLowerCase());
+                            if (level3Index >= 0) {
+                                users[level3Index] = level3Referrer;
+                            }
+                        }
+                    }
+                }
+            }
+            
+            const referrerIndex = users.findIndex(u => u.email.toLowerCase() === referrer.email.toLowerCase());
+            if (referrerIndex >= 0) {
+                users[referrerIndex] = referrer;
+            }
+            saveUsers();
+        }
+
+        function approveDeposit(id) {
+            const index = currentUser.pendingDeposits.findIndex(tx => tx.id === Number(id));
+            if (index < 0) return;
+            const tx = currentUser.pendingDeposits[index];
+            tx.status = 'Approved';
+            currentUser.balance += tx.amount;
+            currentUser.history.unshift({ id: Date.now(), type: 'Deposit approved', amount: tx.amount, status: 'Approved', date: new Date().toLocaleString() });
+            currentUser.pendingDeposits.splice(index, 1);
+            
+            clearUserPlans(currentUser);
+            currentUser.depositBudget = tx.amount;
+            
+            if (currentUser.referredBy) {
+                const referrer = findUser(currentUser.referredBy);
+                if (referrer) {
+                    giveReferralRewards(referrer, tx.amount, currentUser.email);
+                }
+            }
+            
+            persistUser();
+            updateAccountCard();
+            updatePlanDisplay();
+            renderPendingTransactions();
+            renderHistory();
+            setMessage(depositMessage, 'Deposit approved successfully.', 'success');
+            setTimeout(() => depositMessage.classList.add('hidden'), 2000);
+        }
+
+        function rejectDeposit(id) {
+            const index = currentUser.pendingDeposits.findIndex(tx => tx.id === Number(id));
+            if (index < 0) return;
+            currentUser.pendingDeposits.splice(index, 1);
+            persistUser();
+            renderPendingTransactions();
+            setMessage(depositMessage, 'Deposit request rejected.', 'error');
+            setTimeout(() => depositMessage.classList.add('hidden'), 2000);
+        }
+
+        function approveWithdraw(id) {
+            const index = currentUser.pendingWithdrawals.findIndex(tx => tx.id === Number(id));
+            if (index < 0) return;
+            const tx = currentUser.pendingWithdrawals[index];
+            if (tx.amount > currentUser.balance) {
+                setMessage(withdrawMessage, 'Cannot approve withdrawal: insufficient balance.', 'error');
+                return;
+            }
+            tx.status = 'Approved';
+            currentUser.balance -= tx.amount;
+            currentUser.history.unshift({ id: Date.now(), type: 'Withdraw approved', amount: tx.amount, status: 'Approved', date: new Date().toLocaleString() });
+            currentUser.pendingWithdrawals.splice(index, 1);
+            persistUser();
+            updateAccountCard();
+            renderPendingTransactions();
+            renderHistory();
+            setMessage(withdrawMessage, 'Withdrawal approved successfully.', 'success');
+            setTimeout(() => withdrawMessage.classList.add('hidden'), 2000);
+        }
+
+        function rejectWithdraw(id) {
+            const index = currentUser.pendingWithdrawals.findIndex(tx => tx.id === Number(id));
+            if (index < 0) return;
+            currentUser.pendingWithdrawals.splice(index, 1);
+            persistUser();
+            renderPendingTransactions();
+            setMessage(withdrawMessage, 'Withdrawal request rejected.', 'error');
+            setTimeout(() => withdrawMessage.classList.add('hidden'), 2000);
+        }
+
+        function setMessage(element, text, type = 'error') {
+            if (!element) return;
+            element.textContent = text;
+            element.classList.remove('hidden');
+            element.classList.toggle('alert-success', type === 'success');
+            element.classList.toggle('alert-error', type === 'error');
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('hidden');
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // ===== EVENT LISTENERS =====
+
+        document.getElementById('recharge-button').addEventListener('click', () => {
+            openModal('deposit-modal');
+        });
+
+        document.getElementById('withdraw-button').addEventListener('click', () => {
+            openModal('withdraw-modal');
+        });
+
+        document.querySelectorAll('.modal-close').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const modalId = button.dataset.close;
+                closeModal(modalId);
+            });
+        });
+
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                const modal = overlay.closest('.modal');
+                if (modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+        });
+
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const target = button.dataset.target;
+                // Remove active from all menu buttons
+                document.querySelectorAll('.auth-menu .tab-button, .mobile-auth-switcher .tab-button, .main-menu .tab-button, .admin-menu .tab-button').forEach(b => b.classList.remove('active'));
+                // Add active to the corresponding menu buttons
+                document.querySelectorAll(`.tab-button[data-target="${target}"]`).forEach(b => b.classList.add('active'));
+                showPanel(target);
+            });
+        });
+
+        // Admin Tabs
+        document.querySelectorAll('.admin-tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.dataset.adminTab;
+                document.querySelectorAll('.admin-tab-button').forEach(b => b.classList.remove('active'));
+                button.classList.add('active');
+                document.querySelectorAll('.admin-tab-content').forEach(tab => tab.classList.remove('active'));
+                document.getElementById(`admin-${tabName}-tab`).classList.add('active');
+            });
+        });
+
+        // Sidebar Navigation for Admin Pictures and Invites
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('tab-button')) {
+                const target = e.target.dataset.target;
+                if (target === 'admin-pictures') {
+                    renderAdminPictures();
+                } else if (target === 'admin-invites') {
+                    renderAdminInvites();
+                }
+            }
+        });
+
+        // Admin Actions
+        document.addEventListener('click', (e) => {
+            if (e.target.dataset.adminAction === 'approve-deposit') {
+                adminApproveDeposit(e.target.dataset.userEmail, e.target.dataset.txId);
+            } else if (e.target.dataset.adminAction === 'reject-deposit') {
+                adminRejectDeposit(e.target.dataset.userEmail, e.target.dataset.txId);
+            } else if (e.target.dataset.adminAction === 'approve-withdrawal') {
+                adminApproveWithdrawal(e.target.dataset.userEmail, e.target.dataset.txId);
+            } else if (e.target.dataset.adminAction === 'reject-withdrawal') {
+                adminRejectWithdrawal(e.target.dataset.userEmail, e.target.dataset.txId);
+            } else if (e.target.dataset.adminAction === 'bonus') {
+                adminBonus(e.target.dataset.userEmail);
+            } else if (e.target.dataset.adminAction === 'reset-password') {
+                adminResetPassword(e.target.dataset.userEmail);
+            } else if (e.target.dataset.adminAction === 'view-user') {
+                adminViewUserDetails(e.target.dataset.userEmail);
+            } else if (e.target.dataset.adminAction === 'reset-user') {
+                resetUserAccount(e.target.dataset.userEmail);
+            } else if (e.target.dataset.adminAction === 'delete-user') {
+                deleteUserAccount(e.target.dataset.userEmail);
+            } else if (e.target.dataset.adminAction === 'block-user') {
+                blockUser(e.target.dataset.userEmail);
+            } else if (e.target.dataset.adminAction === 'unblock-user') {
+                unblockUser(e.target.dataset.userEmail);
+            }
+        });
+
+        // User Search
+        document.getElementById('admin-user-search')?.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = users.filter(u => 
+                u.email.toLowerCase().includes(searchTerm) || 
+                u.name.toLowerCase().includes(searchTerm)
+            );
+            
+            const usersList = document.getElementById('admin-users-list');
+            usersList.innerHTML = filtered.length ? filtered.map(u => `
+                <div class="admin-user-card ${u.blocked ? 'blocked' : ''}">
+                    <div class="user-info-header">
+                        <div>
+                            <strong>${u.name}</strong>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem; color: #b8c1ff;">${u.email}</p>
+                            ${u.blocked ? '<span style="color: #ff6b6b; font-weight: bold;">BLOCKED</span>' : ''}
+                        </div>
+                        <div style="text-align: right;">
+                            <strong>K${u.balance.toLocaleString()}</strong>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem;">Balance</p>
+                        </div>
+                    </div>
+                    <div class="user-details-grid">
+                        <span><strong>Deposits:</strong> ${u.pendingDeposits.length} pending</span>
+                        <span><strong>Withdrawals:</strong> ${u.pendingWithdrawals.length} pending</span>
+                        <span><strong>Plans:</strong> ${u.plans.length} active</span>
+                        <span><strong>Direct Invites:</strong> ${u.invitedCount}</span>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+                        <button class="button secondary small" data-admin-action="view-user" data-user-email="${u.email}">View Details</button>
+                        <button class="button secondary small" data-admin-action="bonus" data-user-email="${u.email}" style="background: rgba(56, 168, 255, 0.15); color: #d6f3ff;">Bonus</button>
+                        <button class="button secondary small" data-admin-action="reset-password" data-user-email="${u.email}" style="background: rgba(0, 116, 150, 0.15); color: #b8f5ff;">Reset Password</button>
+                        <button class="button secondary small" data-admin-action="reset-user" data-user-email="${u.email}" style="background: rgba(255,96,96,0.15); color: #ffccd5;">Reset Account</button>
+                        <button class="button secondary small" data-admin-action="delete-user" data-user-email="${u.email}" style="background: rgba(255,96,96,0.15); color: #ffccd5;">Delete</button>
+                        ${u.blocked ? `<button class="button primary small" data-admin-action="unblock-user" data-user-email="${u.email}">Unblock</button>` : `<button class="button secondary small" data-admin-action="block-user" data-user-email="${u.email}" style="background: rgba(255,96,96,0.15); color: #ffccd5;">Block</button>`}
+                    </div>
+                </div>
+            `).join('') : '<p>No users found.</p>';
+        });
+
+        function attemptLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                setMessage(loginError, 'Please fill in all fields.', 'error');
+                return;
+            }
+            
+            // Check for admin login
+            if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+                currentAdmin = { email };
+                loginError.classList.add('hidden');
+                setAuthState(true, true);
+                return;
+            }
+            
+            const user = findUser(email);
+            if (!user || user.password !== password) {
+                setMessage(loginError, 'Wrong email or password. Please try again.', 'error');
+                return;
+            }
+            if (user.blocked) {
+                setMessage(loginError, 'Your account has been blocked. Contact support.', 'error');
+                return;
+            }
+            currentAdmin = null;
+            loginError.classList.add('hidden');
+            setCurrentUser(user);
+            loginForm.reset();
+            setAuthState(true, false);
+        }
+        
+        loginForm.addEventListener('submit', event => {
+            event.preventDefault();
+            const submitBtn = loginForm.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Signing In...';
+            attemptLogin();
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Sign In';
+        });
+
+        registerForm.addEventListener('submit', event => {
+            event.preventDefault();
+            const submitBtn = registerForm.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating Account...';
+            const name = document.getElementById('register-name').value.trim();
+            const email = document.getElementById('register-email').value.trim();
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm').value;
+            const referralCode = document.getElementById('register-referral').value.trim();
+            if (findUser(email)) {
+                setMessage(registerMessage, 'Account already exists with this email.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Account';
+                return;
+            }
+            if (password !== confirm) {
+                setMessage(registerMessage, 'Passwords do not match.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Account';
+                return;
+            }
+            if (password.length < 6) {
+                setMessage(registerMessage, 'Password must be at least 6 characters long.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Account';
+                return;
+            }
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const refCode = referralCode || urlParams.get('ref');
+            let referredBy = null;
+            
+            let referrerUser = null;
+            let level2Referrer = null;
+            let level3Referrer = null;
+            if (refCode) {
+                let referrerEmail = null;
+                if (refCode.includes('@') && refCode.includes('.')) {
+                    referrerEmail = refCode;
+                } else {
+                    try {
+                        const decoded = atob(refCode);
+                        if (decoded.includes(':')) {
+                            referrerEmail = decoded.split(':')[0];
+                        }
+                    } catch (e) {
+                        // Invalid referral code, ignore
+                    }
+                }
+                if (referrerEmail && findUser(referrerEmail)) {
+                    referredBy = referrerEmail;
+                    referrerUser = findUser(referrerEmail);
+                    if (referrerUser && referrerUser.referredBy) {
+                        level2Referrer = findUser(referrerUser.referredBy);
+                        if (level2Referrer && level2Referrer.referredBy) {
+                            level3Referrer = findUser(level2Referrer.referredBy);
+                        }
+                    }
+                }
+            }
+            
+            const newUser = normalizeUser({ 
+                name: name || 'new_user', 
+                email, 
+                password, 
+                balance: 0, 
+                plans: [], 
+                depositBudget: 0,
+                pendingDeposits: [], 
+                pendingWithdrawals: [], 
+                history: [],
+                referredBy: referredBy,
+                referrals: [],
+                referralEarnings: 0,
+                referralCode: null,
+                invitedCount: 0,
+                registeredAt: new Date().toLocaleString()
+            });
+            users.push(newUser);
+            if (referrerUser) {
+                addOrUpdateReferralRecord(referrerUser, newUser.email, 1, 0, 'Registered');
+                if (level2Referrer) {
+                    addOrUpdateReferralRecord(level2Referrer, newUser.email, 2, 0, 'Registered');
+                }
+                if (level3Referrer) {
+                    addOrUpdateReferralRecord(level3Referrer, newUser.email, 3, 0, 'Registered');
+                }
+            }
+            saveUsers();
+            currentAdmin = null;
+            setCurrentUser(newUser);
+            registerForm.reset();
+            setAuthState(true, false);
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Create Account';
+        });
+
+        logoutButton.addEventListener('click', () => {
+            currentUser = null;
+            localStorage.removeItem(currentUserStorageKey);
+            setAuthState(false, false);
+            if (loginForm) {
+                loginForm.reset();
+                document.getElementById('login-email').focus();
+            }
+            clearMessages();
+        });
+
+        adminLogoutButton.addEventListener('click', () => {
+            currentAdmin = null;
+            setAuthState(false, false);
+            clearMessages();
+        });
+
+        depositForm.addEventListener('submit', event => {
+            event.preventDefault();
+            if (!currentUser) return;
+            const bank = document.getElementById('deposit-bank').value.trim();
+            const name = document.getElementById('deposit-name').value.trim();
+            const number = document.getElementById('deposit-number').value.trim();
+            const amount = Number(document.getElementById('deposit-amount').value);
+            const photoFile = depositPhotoInput.files[0];
+            
+            if (!bank || !name || !number || amount <= 0) {
+                setMessage(depositMessage, 'Complete all deposit fields.', 'error');
+                return;
+            }
+
+            const tx = { 
+                id: Date.now(), 
+                bank,
+                name,
+                number, 
+                amount, 
+                status: 'Pending', 
+                date: new Date().toLocaleString(), 
+                type: 'Deposit Request',
+                photo: ''
+            };
+
+            if (photoFile) {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    tx.photo = reader.result;
+                    currentUser.pendingDeposits.push(tx);
+                    currentUser.history.unshift(tx);
+                    persistUser();
+                    renderPendingTransactions();
+                    renderHistory();
+                    setMessage(depositMessage, 'Deposit request created and pending approval.', 'success');
+                    depositForm.reset();
+                    setTimeout(() => {
+                        closeModal('deposit-modal');
+                        depositMessage.classList.add('hidden');
+                    }, 2000);
+                };
+                reader.readAsDataURL(photoFile);
+            } else {
+                currentUser.pendingDeposits.push(tx);
+                currentUser.history.unshift(tx);
+                persistUser();
+                renderPendingTransactions();
+                renderHistory();
+                setMessage(depositMessage, 'Deposit request created and pending approval.', 'success');
+                depositForm.reset();
+                setTimeout(() => {
+                    closeModal('deposit-modal');
+                    depositMessage.classList.add('hidden');
+                }, 2000);
+            }
+        });
+
+        // Withdraw Fee Calculation
+        const withdrawAmountInput = document.getElementById('withdraw-amount');
+        const withdrawFeeDisplay = document.getElementById('withdraw-fee-display');
+        const feeAmountDisplay = document.getElementById('fee-amount');
+        const receiveAmountDisplay = document.getElementById('receive-amount');
+
+        withdrawAmountInput.addEventListener('input', () => {
+            const amount = Number(withdrawAmountInput.value);
+            if (amount > 0) {
+                const feePercentage = 0.13; // 13% fee
+                const feeAmount = amount * feePercentage;
+                const receiveAmount = amount - feeAmount;
+                
+                feeAmountDisplay.textContent = 'K' + feeAmount.toFixed(2);
+                receiveAmountDisplay.textContent = 'K' + receiveAmount.toFixed(2);
+                withdrawFeeDisplay.style.display = 'block';
+            } else {
+                withdrawFeeDisplay.style.display = 'none';
+            }
+        });
+
+        withdrawForm.addEventListener('submit', event => {
+            event.preventDefault();
+            if (!currentUser) return;
+            
+            if (!currentUser.plans || currentUser.plans.length === 0) {
+                setMessage(withdrawMessage, 'You must have an active plan with a direct deposit to withdraw funds.', 'error');
+                return;
+            }
+            
+            const now = new Date();
+            const hour = now.getHours();
+            const today = now.toDateString();
+            
+            if (hour < 8 || hour >= 19) {
+                setMessage(withdrawMessage, 'Withdrawals available only between 8:00 AM - 7:00 PM.', 'error');
+                return;
+            }
+            
+            if (currentUser.lastWithdrawDate === today && currentUser.withdrawCount >= 1) {
+                setMessage(withdrawMessage, 'You have already made 1 withdrawal today. Try again tomorrow.', 'error');
+                return;
+            }
+            
+            const bank = document.getElementById('withdraw-bank').value.trim();
+            const name = document.getElementById('withdraw-name').value.trim();
+            const amount = Number(document.getElementById('withdraw-amount').value);
+            const account = document.getElementById('withdraw-account').value.trim();
+            
+            if (!bank || !name || amount < 40 || !account) {
+                setMessage(withdrawMessage, 'Complete all withdraw fields. Minimum withdrawal is $40.', 'error');
+                return;
+            }
+            if (amount > currentUser.balance) {
+                setMessage(withdrawMessage, 'Insufficient balance for withdrawal.', 'error');
+                return;
+            }
+            
+            const tx = { 
+                id: Date.now(), 
+                bank,
+                name,
+                account,
+                amount, 
+                status: 'Pending', 
+                date: new Date().toLocaleString(), 
+                type: 'Withdraw Request' 
+            };
+            
+            currentUser.pendingWithdrawals.push(tx);
+            currentUser.history.unshift(tx);
+            
+            if (currentUser.lastWithdrawDate === today) {
+                currentUser.withdrawCount += 1;
+            } else {
+                currentUser.lastWithdrawDate = today;
+                currentUser.withdrawCount = 1;
+            }
+            
+            persistUser();
+            renderPendingTransactions();
+            renderHistory();
+            setMessage(withdrawMessage, 'Withdrawal request created and pending approval.', 'success');
+            withdrawForm.reset();
+            withdrawFeeDisplay.style.display = 'none';
+            setTimeout(() => {
+                closeModal('withdraw-modal');
+                withdrawMessage.classList.add('hidden');
+            }, 2000);
+        });
+
+        productButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                if (!currentUser) {
+                    setMessage(productMessage, 'Please login before purchasing a plan.', 'error');
+                    return;
+                }
+                const planName = button.dataset.plan;
+                const amount = Number(button.dataset.amount);
+                if (!currentUser.depositBudget || currentUser.depositBudget < amount) {
+                    setMessage(productMessage, `You need an approved deposit of at least $${amount} to buy this plan. Your available deposit budget is $${currentUser.depositBudget?.toLocaleString() || 0}.`, 'error');
+                    return;
+                }
+                if (amount > currentUser.balance) {
+                    setMessage(productMessage, 'Insufficient balance to purchase this plan.', 'error');
+                    return;
+                }
+                const plan = {
+                    id: Date.now(),
+                    name: planName,
+                    amount,
+                    wallet: 'Deposit Budget',
+                    status: 'Active',
+                    date: new Date().toLocaleString()
+                };
+                currentUser.plans.push(plan);
+                currentUser.balance -= amount;
+                currentUser.depositBudget -= amount;
+                currentUser.history.unshift({ id: Date.now(), type: `Purchased ${planName}`, amount, status: 'Active', date: new Date().toLocaleString() });
+                persistUser();
+                updateAccountCard();
+                updatePlanDisplay();
+                renderHistory();
+                setMessage(productMessage, `Purchase completed: ${planName} for $${amount}.`, 'success');
+                setTimeout(() => productMessage.classList.add('hidden'), 2500);
+            });
+        });
+
+        accountForm.addEventListener('submit', event => {
+            event.preventDefault();
+            if (!currentUser) return;
+            const newPassword = document.getElementById('account-password').value;
+            if (!newPassword) {
+                setMessage(accountMessage, 'Enter a new password to update.', 'error');
+                return;
+            }
+            currentUser.password = newPassword;
+            persistUser();
+            setMessage(accountMessage, 'Password updated successfully.', 'success');
+            accountForm.reset();
+        });
+
+        // Package Info Card Interaction
+        const packageInfoCard = document.querySelector('.package-info-card');
+        if (packageInfoCard) {
+            packageInfoCard.addEventListener('click', () => {
+                packageInfoCard.classList.add('active');
+                setTimeout(() => {
+                    packageInfoCard.classList.remove('active');
+                }, 1000);
+            });
+            packageInfoCard.addEventListener('touchstart', () => {
+                packageInfoCard.classList.add('active');
+            });
+            packageInfoCard.addEventListener('touchend', () => {
+                setTimeout(() => {
+                    packageInfoCard.classList.remove('active');
+                }, 1000);
+            });
+        }
+
+        // Picture Upload Form
+        const pictureUploadForm = document.getElementById('picture-upload-form');
+        const pictureUploadMessage = document.getElementById('picture-upload-message');
+        
+        if (pictureUploadForm) {
+            pictureUploadForm.addEventListener('submit', event => {
+                event.preventDefault();
+                if (!currentUser) return;
+                
+                const photoFile = document.getElementById('picture-file').files[0];
+                const title = document.getElementById('picture-title').value.trim() || 'Untitled';
+                
+                if (!photoFile) {
+                    setMessage(pictureUploadMessage, 'Please select a picture to upload.', 'error');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const picture = {
+                        id: Date.now(),
+                        title: title,
+                        data: reader.result,
+                        uploadDate: new Date().toLocaleString()
+                    };
+                    
+                    if (!currentUser.pictures) {
+                        currentUser.pictures = [];
+                    }
+                    currentUser.pictures.push(picture);
+                    persistUser();
+                    renderUserPictures();
+                    setMessage(pictureUploadMessage, 'Picture uploaded successfully!', 'success');
+                    pictureUploadForm.reset();
+                    setTimeout(() => pictureUploadMessage.classList.add('hidden'), 2000);
+                };
+                reader.readAsDataURL(photoFile);
+            });
+        }
+
+        // Block User Form
+        if (blockUserForm) {
+            blockUserForm.addEventListener('submit', event => {
+                event.preventDefault();
+                const email = document.getElementById('block-user-email').value.trim();
+                const user = findUser(email);
+                if (!user) {
+                    setMessage(blockUserMessage, 'User not found.', 'error');
+                    return;
+                }
+                user.blocked = true;
+                saveUsers();
+                setMessage(blockUserMessage, 'User blocked successfully.', 'success');
+                blockUserForm.reset();
+                setTimeout(() => blockUserMessage.classList.add('hidden'), 2000);
+                updateAdminDashboard(); // Refresh the list
+            });
+        }
+
+        const deleteUserForm = document.getElementById('delete-user-form');
+        const deleteUserMessage = document.getElementById('delete-user-message');
+        if (deleteUserForm) {
+            deleteUserForm.addEventListener('submit', event => {
+                event.preventDefault();
+                const email = document.getElementById('delete-user-email').value.trim();
+                if (!email) {
+                    setMessage(deleteUserMessage, 'Enter an email to delete.', 'error');
+                    return;
+                }
+                deleteUserAccount(email);
+                setMessage(deleteUserMessage, 'User deleted successfully.', 'success');
+                deleteUserForm.reset();
+                setTimeout(() => deleteUserMessage.classList.add('hidden'), 2000);
+            });
+        }
+
+        // Delete Picture
+        document.addEventListener('click', (e) => {
+            if (e.target.dataset.action === 'delete-picture') {
+                const picId = Number(e.target.dataset.picId);
+                if (!currentUser || !currentUser.pictures) return;
+                const index = currentUser.pictures.findIndex(p => p.id === picId);
+                if (index >= 0) {
+                    currentUser.pictures.splice(index, 1);
+                    persistUser();
+                    renderUserPictures();
+                }
+            }
+
+            if (e.target.classList.contains('copy-bank')) {
+                const bankNumber = e.target.dataset.bank;
+                if (!bankNumber) return;
+                navigator.clipboard.writeText(bankNumber).then(() => {
+                    e.target.textContent = 'Copied!';
+                    setTimeout(() => {
+                        e.target.textContent = 'Copy';
+                    }, 1500);
+                }).catch(() => {
+                    alert('Unable to copy. Please copy the number manually.');
+                });
+            }
+
+            if (e.target.id === 'copy-invite-link-btn') {
+                const linkInput = document.getElementById('invite-link-display');
+                const inviteLink = linkInput.value;
+                if (!inviteLink) return;
+                navigator.clipboard.writeText(inviteLink).then(() => {
+                    const btn = e.target;
+                    const originalText = btn.textContent;
+                    btn.textContent = 'Copied!';
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                    }, 1500);
+                }).catch(() => {
+                    alert('Unable to copy. Please copy the link manually.');
+                });
+            }
+        });
+
+        // Admin Pictures Search
+        const adminPicturesSearch = document.getElementById('admin-pictures-search');
+        if (adminPicturesSearch) {
+            adminPicturesSearch.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const picturesList = document.getElementById('admin-pictures-list');
+                const allPictures = [];
+                users.forEach(user => {
+                    if (user.pictures && user.pictures.length) {
+                        user.pictures.forEach(pic => {
+                            allPictures.push({ ...pic, userName: user.name, userEmail: user.email });
+                        });
+                    }
+                });
+
+                const filtered = allPictures.filter(pic =>
+                    pic.userName.toLowerCase().includes(searchTerm) ||
+                    pic.userEmail.toLowerCase().includes(searchTerm)
+                );
+
+                if (filtered.length) {
+                    picturesList.innerHTML = `<div class="admin-pictures-grid">` + filtered.map(pic => `
+                        <div class="admin-picture-card">
+                            <img src="${pic.data}" alt="${pic.title || 'Picture'}">
+                            <div class="picture-overlay">
+                                <div class="picture-details">
+                                    <p><strong>${pic.userName}</strong></p>
+                                    <p style="font-size: 0.85rem; margin: 4px 0 0;">${pic.userEmail}</p>
+                                    <p style="font-size: 0.9rem; margin: 8px 0 0;">${pic.title || 'Untitled'}</p>
+                                    <small>${pic.uploadDate}</small>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('') + `</div>`;
+                } else {
+                    picturesList.innerHTML = '<p>No pictures found matching your search.</p>';
+                }
+            });
+        }
+
+        // Admin Invites Search
+        const adminInvitesSearch = document.getElementById('admin-invites-search');
+        if (adminInvitesSearch) {
+            adminInvitesSearch.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const invitesList = document.getElementById('admin-invites-list');
+                const filtered = users.filter(u =>
+                    u.referrals && u.referrals.length > 0 &&
+                    (u.name.toLowerCase().includes(searchTerm) || u.email.toLowerCase().includes(searchTerm))
+                );
+
+                if (filtered.length) {
+                    invitesList.innerHTML = filtered.map(u => `
+                        <div class="admin-invites-card">
+                            <div class="invites-header">
+                                <div>
+                                    <h3>${u.name}</h3>
+                                    <p style="margin: 4px 0 0; font-size: 0.9rem; color: #b8c1ff;">${u.email}</p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <strong style="font-size: 1.2rem;">${u.referrals.length}</strong>
+                                    <p style="margin: 4px 0 0; font-size: 0.9rem;">Total Invites</p>
+                                </div>
+                            </div>
+                            <div class="invites-grid">
+                                ${u.referrals.map(ref => `
+                                    <div class="invite-item">
+                                        <div>
+                                            <p><strong>${ref.email}</strong></p>
+                                            <p style="font-size: 0.85rem; color: #b8c1ff; margin: 4px 0 0;">Level ${ref.level}</p>
+                                            ${ref.depositAmount ? `<p style="font-size: 0.85rem; margin: 4px 0 0;">Deposit: $${ref.depositAmount.toLocaleString()}</p>` : ''}
+                                            <small>${ref.date}</small>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    invitesList.innerHTML = '<p>No users found matching your search.</p>';
+                }
+            });
+        }
+
+        users = loadUsers();
+        const savedUserEmail = localStorage.getItem(currentUserStorageKey);
+        const referralParam = new URLSearchParams(window.location.search).get('ref');
+        if (savedUserEmail) {
+            const savedUser = findUser(savedUserEmail);
+            if (savedUser) {
+                currentUser = normalizeUser(savedUser);
+                applyDuePlanEarnings();
+                setAuthState(true, false);
+            } else {
+                setAuthState(false, false);
+            }
+        } else {
+            setAuthState(false, false);
+            if (referralParam) {
+                const registerTab = document.querySelector('.auth-menu .tab-button[data-target="register"]');
+                buttons.forEach(b => b.classList.remove('active'));
+                if (registerTab) registerTab.classList.add('active');
+                showPanel('register');
+                const referralInput = document.getElementById('register-referral');
+                if (referralInput) {
+                    referralInput.value = referralParam;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
